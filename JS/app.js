@@ -1,0 +1,10 @@
+const $=id=>document.getElementById(id);const RATES_KEY='qp_rates',ORDERS_KEY='qp_orders';
+const defaultRates={bw:1,color:5,a3:3};const getRates=()=>({...defaultRates,...JSON.parse(localStorage.getItem(RATES_KEY)||'{}')});
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+$('adminOpen').onclick=()=>$('adminModal').classList.remove('hidden');$('adminClose').onclick=()=>$('adminModal').classList.add('hidden');
+$('loginForm').onsubmit=e=>{e.preventDefault();if($('adminEmail').value==='admin@quickprint.demo'&&$('adminPassword').value==='print1234'){sessionStorage.setItem('qp_admin','yes');location.href='admin.html'}else toast('Incorrect demo login details.')};
+let selectedFiles=[];$('files').onchange=e=>{selectedFiles=[...e.target.files];$('fileList').textContent=selectedFiles.map(f=>`${f.name} (${(f.size/1024).toFixed(0)} KB)`).join(' · ');estimate()};
+['printType','paperSize','sides','copies'].forEach(id=>$(id).addEventListener('change',estimate));
+function estimate(){const r=getRates(),pages=selectedFiles.length||1,copies=Math.max(1,+$('copies').value||1);let rate=$('printType').value==='color'?r.color:r.bw;if($('paperSize').value==='A3')rate+=r.a3;$('estimate').textContent='₹'+(pages*copies*rate).toFixed(2)}
+$('orderForm').onsubmit=e=>{e.preventDefault();if(!selectedFiles.length)return toast('Please choose at least one file.');const order={id:'QP'+Date.now().toString().slice(-7),name:$('customerName').value,phone:$('customerPhone').value,files:selectedFiles.map(f=>({name:f.name,size:f.size})),type:$('printType').value,size:$('paperSize').value,sides:$('sides').value,copies:+$('copies').value,instructions:$('instructions').value,status:'Pending',created:new Date().toLocaleString(),estimate:$('estimate').textContent};const orders=JSON.parse(localStorage.getItem(ORDERS_KEY)||'[]');orders.unshift(order);localStorage.setItem(ORDERS_KEY,JSON.stringify(orders));toast('Request submitted! Ask the shop admin to review it.');$('orderForm').reset();selectedFiles=[];$('fileList').textContent='';estimate()};
+estimate();

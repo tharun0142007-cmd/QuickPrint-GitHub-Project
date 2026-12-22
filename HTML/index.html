@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QuickPrint — Xerox & Printing</title><link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">Q</span><span>QuickPrint<small>Xerox & Digital Prints</small></span></a>
+    <nav><a href="#order">Place order</a><a href="#how">How it works</a><button class="btn btn-outline" id="adminOpen">Admin login</button></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow">YOUR DOCUMENTS, PRINTED EASY</span><h1>Print it. Pick it up.<br><em>Done.</em></h1>
+        <p>Upload your documents, choose your print settings and send a request to the shop — no waiting in line.</p>
+        <a class="btn btn-primary" href="#order">Start a print request <span>→</span></a>
+        <div class="trust"><span>✓ Secure upload demo</span><span>✓ Custom print rates</span><span>✓ Quick approval</span></div>
+      </div>
+      <div class="hero-art"><div class="paper paper-back"></div><div class="paper paper-front"><div class="paper-head"></div><div class="paper-line wide"></div><div class="paper-line"></div><div class="paper-line mid"></div><div class="paper-stamp">PRINT<br>READY</div></div><div class="floating-chip">✦ Crisp. Clear. Convenient.</div></div>
+    </section>
+    <section class="steps" id="how"><div><span class="step-no">01</span><b>Upload</b><small>Choose your documents</small></div><div><span class="step-no">02</span><b>Customise</b><small>Colour, copies & pages</small></div><div><span class="step-no">03</span><b>Send request</b><small>Shop admin reviews it</small></div><div><span class="step-no">04</span><b>Pay & collect</b><small>Pick up when ready</small></div></section>
+    <section class="order-section" id="order">
+      <div class="section-intro"><span class="eyebrow">CUSTOMER PORTAL</span><h2>What would you<br>like to print?</h2><p>Upload PDF or image files and tell the shop how you want them printed.</p><div class="note">Your files are stored only in this browser demo. A production site needs secure cloud storage.</div></div>
+      <form id="orderForm" class="order-card">
+        <label class="field-label">Your name<input id="customerName" required placeholder="Enter your name"></label>
+        <label class="field-label">Mobile number<input id="customerPhone" required inputmode="tel" pattern="[0-9]{10}" placeholder="10-digit mobile number"></label>
+        <div class="upload-zone"><input id="files" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple required><div class="upload-icon">↑</div><b>Drop files here or browse</b><small>PDF, JPG or PNG · Multiple files allowed</small><div id="fileList" class="file-list"></div></div>
+        <div class="form-grid"><label class="field-label">Print type<select id="printType"><option value="bw">Black & white</option><option value="color">Colour</option></select></label><label class="field-label">Paper size<select id="paperSize"><option>A4</option><option>A3</option><option>Legal</option></select></label><label class="field-label">Sides<select id="sides"><option value="single">Single-sided</option><option value="double">Double-sided</option></select></label><label class="field-label">Copies<input id="copies" type="number" min="1" max="500" value="1"></label></div>
+        <label class="field-label">Instructions (optional)<textarea id="instructions" rows="2" placeholder="e.g. Staple pages, print selected pages..."></textarea></label>
+        <div class="estimate"><span>Estimated amount</span><strong id="estimate">₹0.00</strong><small>Final amount confirmed by shop admin.</small></div>
+        <button class="btn btn-primary full" type="submit">Send print request <span>→</span></button><p class="form-foot">Submitting sends a request for admin approval. It does not start the printer.</p>
+      </form>
+    </section>
+    <section class="payment-preview"><div><span class="eyebrow">SIMPLE CHECKOUT</span><h2>Pay the easy way.</h2><p>After the shop confirms your order, scan the shop’s UPI QR code and pay the confirmed amount.</p></div><div class="payment-box"><div class="qr-placeholder">UPI<br>QR</div><div><b>Shop UPI payment</b><small>QR code will appear here after admin setup.</small><span class="pill">Payment details configured by admin</span></div></div></section>
+    <footer>© 2026 QuickPrint · A frontend prototype for a local print shop <span>Made for smoother printing.</span></footer>
+  </main>
+  <div class="modal-backdrop hidden" id="adminModal"><section class="modal"><button class="close" id="adminClose">×</button><span class="eyebrow">SHOP OWNER ACCESS</span><h2>Admin sign in</h2><p>Use the demo credentials to explore the dashboard.</p><form id="loginForm"><label class="field-label">Email<input type="email" id="adminEmail" required value="admin@quickprint.demo"></label><label class="field-label">Password<input type="password" id="adminPassword" required value="print1234"></label><button class="btn btn-primary full">Sign in →</button></form><small class="demo-hint">Demo: admin@quickprint.demo / print1234</small></section></div>
+  <div class="toast" id="toast"></div>
+  <script src="../JS/app.js"></script>
+</body></html>
